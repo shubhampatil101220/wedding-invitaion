@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://shubhampatil101220.github.io/wedding-invitaion/IMG_6208.jpg">
 <meta property="og:type" content="website">
 <title>शुभम &amp; शीतल | Wedding Invitation</title>
+<link rel="icon" type="image/jpeg" href="./IMG_6056.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
@@ -63,9 +64,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 .slide-control .arrow{font-size:20px}
 .story{grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(48px,8vw,112px)}
 .story .slide-footer{grid-column:1 / -1;width:100%}
-.photo-composition{position:relative;margin:0;width:min(100%,620px);height:min(58svh,600px);min-height:380px}
-.portrait-photo{width:76%;height:100%;object-position:center bottom}
-.hands-photo{position:absolute;right:0;bottom:0;width:40%;height:72%;border:7px solid var(--paper);object-position:center 50%}
+.photo-composition{position:relative;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;margin:0;width:min(100%,620px);height:min(58svh,600px);min-height:380px}
+.photo-composition>.portrait-photo{grid-column:1;grid-row:1 / 3;width:100%;height:100%;object-position:center bottom}
+.photo-composition>.hands-photo,.photo-composition>.detail-photo{grid-column:2;width:100%;height:100%;border:5px solid var(--paper)}
+.photo-composition>.hands-photo{grid-row:2;object-position:center 50%}
+.photo-composition>.detail-photo{grid-row:1;object-position:center 68%}
 .story-copy{max-width:460px;padding:20px 0}
 .story-copy h2,.event-heading{margin:0;color:var(--forest);font:500 48px/1.05 var(--serif)}
 .story-copy h2 span,.event-heading span{display:block;color:var(--clay);font-style:italic}
@@ -135,6 +138,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 <figure class="photo-composition" aria-label="शुभम आणि शीतल यांची छायाचित्रे">
 <img class="photo-frame portrait-photo" src="./IMG_6208.jpg" alt="सूर्यास्तात एकमेकांसमोर उभे असलेले शुभम आणि शीतल">
 <img class="photo-frame hands-photo" src="./IMG_6225.jpg" alt="शुभम आणि शीतल यांचे हात एकमेकांत गुंफलेले">
+<img class="photo-frame detail-photo" src="./IMG_6056.jpg" alt="एकमेकांच्या कपाळाला कपाळ लावून हसणारे शुभम आणि शीतल">
 </figure>
 <div class="story-copy">
 <p class="eyebrow">A new chapter</p>
