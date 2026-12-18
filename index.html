@@ -34,7 +34,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 .slide{display:grid;align-content:center;flex:1;min-height:calc(100svh - 112px);padding:38px 0 24px;animation:scene-in .7s cubic-bezier(.2,.7,.2,1) both}
 .slide[hidden]{display:none}
 @keyframes scene-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.cover{grid-template-columns:.92fr 1.08fr;align-items:center;gap:clamp(38px,7vw,100px)}
+.cover{position:relative;isolation:isolate;grid-template-columns:.92fr 1.08fr;align-items:center;gap:clamp(38px,7vw,100px)}
 .cover-copy{position:relative;z-index:1;padding:20px 0 28px}
 .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--clay);font-size:15px}
 .eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}
@@ -43,7 +43,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 .cover-names{margin:28px 0 4px;color:var(--forest);font-size:35px;line-height:1.55}
 .cover-names .amp{padding:0 8px;color:var(--gold);font:500 26px var(--serif)}
 .cover-blessing{max-width:430px;margin:16px 0 24px;color:var(--muted);font-size:17px;line-height:1.9}
-.open-button,.text-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding:0 21px;border:1px solid var(--forest);background:var(--forest);color:var(--white);text-decoration:none;font:500 15px var(--serif);letter-spacing:.3px;cursor:pointer;transition:background .22s ease,color .22s ease}
+.open-button,.text-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding:0 21px;border:1px solid var(--forest);background:var(--forest);color:var(--white);text-decoration:none;font:500 15px var(--serif);letter-spacing:.3px;cursor:pointer;transition:background .22s ease,color .22s ease}
 .open-button:hover,.text-button:hover{background:var(--clay);border-color:var(--clay)}
 .open-button:disabled{opacity:.7;cursor:wait}
 .button-arrow{font:22px var(--serif);line-height:1}
@@ -55,6 +55,42 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 .cover-image img{object-position:center 44%;animation:photo-in 1.2s ease both}
 @keyframes photo-in{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 .cover-image:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,rgba(18,42,37,.62));pointer-events:none}
+.marigold-garlands,.edge-petals{position:absolute;inset:0;pointer-events:none}
+.marigold-garlands{z-index:2;overflow:hidden}
+.marigold-garland{position:absolute;top:0;width:90px;height:110px;transform-origin:top center;animation:garland-sway 5.4s ease-in-out infinite alternate}
+.marigold-garland-left{left:0}
+.marigold-garland-right{right:0;animation-delay:-2.7s}
+.marigold-garland-string{position:absolute;inset:0;display:block}
+.marigold-garland-right .marigold-garland-string{transform:scaleX(-1)}
+.marigold-garland-string:before{content:"";position:absolute;top:0;left:10px;width:62px;height:88px;border-right:1px solid rgba(181,141,80,.8);border-bottom:1px solid rgba(181,141,80,.8);border-bottom-right-radius:54px}
+.marigold-flower{position:absolute;color:#d77721;font:24px/1 Georgia,serif;text-shadow:0 1px 2px rgba(83,48,20,.18)}
+.marigold-flower:nth-child(1){top:10px;left:3px}
+.marigold-flower:nth-child(2){top:31px;left:20px;color:#efad3d}
+.marigold-flower:nth-child(3){top:57px;left:43px;color:#c75d32}
+.marigold-flower:nth-child(4){top:78px;left:59px;color:#e49a2d}
+@keyframes garland-sway{from{rotate:-2deg}to{rotate:2deg}}
+.edge-petals{z-index:3;overflow:hidden}
+.edge-petal{position:absolute;top:-18px;display:block;width:8px;height:13px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#f4c35d,#c85d30);opacity:0;animation:petal-fall var(--duration) linear var(--delay) infinite}
+.edge-petal:nth-child(1){left:4%;--fall:70svh;--drift:28px;--duration:9s;--delay:-3s}
+.edge-petal:nth-child(2){left:12%;--fall:62svh;--drift:-18px;--duration:11s;--delay:-7s}
+.edge-petal:nth-child(3){right:4%;--fall:74svh;--drift:-26px;--duration:10s;--delay:-5s}
+.edge-petal:nth-child(4){right:12%;--fall:58svh;--drift:20px;--duration:8s;--delay:-1s}
+@keyframes petal-fall{0%{opacity:0;transform:translate3d(0,-12px,0) rotate(0)}12%{opacity:.75}88%{opacity:.65}100%{opacity:0;transform:translate3d(var(--drift),var(--fall),0) rotate(320deg)}}
+.button-bloom{position:absolute;top:50%;left:50%;z-index:2;width:0;height:0;pointer-events:none}
+.button-bloom i{position:absolute;display:block;width:8px;height:13px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#f4c35d,#c85d30);opacity:0}
+.cover.is-opening #open-invitation .button-bloom i{animation:button-bloom .68s ease-out var(--delay) both}
+.button-bloom i:nth-child(1){--x:-27px;--y:-18px;--turn:-42deg;--delay:0s}
+.button-bloom i:nth-child(2){--x:26px;--y:-21px;--turn:45deg;--delay:.02s}
+.button-bloom i:nth-child(3){--x:-34px;--y:5px;--turn:120deg;--delay:.04s}
+.button-bloom i:nth-child(4){--x:34px;--y:6px;--turn:55deg;--delay:.01s}
+.button-bloom i:nth-child(5){--x:-22px;--y:24px;--turn:210deg;--delay:.03s}
+.button-bloom i:nth-child(6){--x:21px;--y:24px;--turn:145deg;--delay:.05s}
+.button-bloom i:nth-child(7){--x:-5px;--y:-31px;--turn:-15deg;--delay:.02s}
+.button-bloom i:nth-child(8){--x:7px;--y:31px;--turn:175deg;--delay:.04s}
+@keyframes button-bloom{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--turn)) scale(1)}}
+.cover.is-opening .cover-copy{animation:cover-copy-exit .48s ease both}
+.cover.is-opening .cover-image img{transform:scale(1.025);transition:transform .68s ease}
+@keyframes cover-copy-exit{to{opacity:0;transform:translateY(-8px)}}
 .photo-caption{position:absolute;z-index:1;right:18px;bottom:15px;left:18px;color:white;font:italic 22px var(--serif);text-align:right}
 .slide-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
 .slide-footer-note{color:var(--muted);font:italic 18px var(--serif)}
@@ -134,10 +170,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 <h1 id="cover-title">Wedding <span>Invitation</span></h1>
 <p class="cover-names">शुभम <span class="amp">&amp;</span> शीतल</p>
 <p class="cover-blessing">ईश्वराच्या कृपेने आणि आपणा सर्वांच्या आशीर्वादाने, आमच्या आनंदाच्या क्षणी सहभागी व्हा.</p>
-<button class="open-button" id="open-invitation" type="button">Open invitation <span class="button-arrow" aria-hidden="true">↗</span></button>
+<button class="open-button" id="open-invitation" type="button">Open invitation <span class="button-arrow" aria-hidden="true">↗</span><span class="button-bloom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
 </div>
 <figure class="photo-frame cover-image">
 <img src="./IMG_6208.jpg" alt="शुभम आणि शीतल सूर्यास्ताच्या पार्श्वभूमीवर एकमेकांसमोर उभे आहेत" fetchpriority="high">
+<div class="marigold-garlands" aria-hidden="true">
+<span class="marigold-garland marigold-garland-left"><span class="marigold-garland-string"><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i></span></span>
+<span class="marigold-garland marigold-garland-right"><span class="marigold-garland-string"><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i></span></span>
+</div>
+<div class="edge-petals" aria-hidden="true"><i class="edge-petal"></i><i class="edge-petal"></i><i class="edge-petal"></i><i class="edge-petal"></i></div>
 <figcaption class="photo-caption">A promise, a beginning.</figcaption>
 </figure>
 </section>
@@ -217,6 +258,7 @@ const progressButtons = Array.from(document.querySelectorAll('.progress [data-go
 const pageCounter = document.getElementById('current-page');
 const announcement = document.getElementById('slide-announcement');
 const openButton = document.getElementById('open-invitation');
+const coverSlide = document.getElementById('cover');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let activeIndex = 0;
 
@@ -254,8 +296,9 @@ document.querySelectorAll('[data-previous]').forEach((button) => {
 openButton.addEventListener('click', (event) => {
   const button = event.currentTarget;
   button.disabled = true;
+  coverSlide.classList.add('is-opening');
   slides[1].classList.add('is-opening');
-  showSlide(1);
+  window.setTimeout(() => showSlide(1), reducedMotion ? 0 : 680);
 });
 
 document.addEventListener('keydown', (event) => {
