@@ -25,81 +25,36 @@ button{color:inherit}
 button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
 .invitation{width:min(1280px,100%);min-height:100svh;margin:0 auto;padding:18px 48px 28px;display:flex;flex-direction:column}
 .sitebar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:54px;border-bottom:1px solid var(--line);color:var(--forest)}
-.brand{border:0;background:none;color:inherit;text-decoration:none;font:600 16px var(--serif);letter-spacing:1px;cursor:pointer}
-.page-count{font:500 15px var(--serif);white-space:nowrap}
-.page-count strong{font-size:20px;color:var(--clay);font-weight:500}
-.progress{display:flex;gap:8px;align-items:center}
-.progress button{width:26px;height:26px;padding:0;border:1px solid var(--gold);border-radius:50%;background:transparent;color:var(--forest);font:500 12px var(--serif);cursor:pointer;transition:background .25s ease,color .25s ease,transform .25s ease}
-.progress button[aria-current="step"]{background:var(--forest);color:var(--white);transform:scale(1.08)}
-.slide{display:grid;align-content:center;flex:1;min-height:calc(100svh - 112px);padding:38px 0 24px;animation:scene-in .7s cubic-bezier(.2,.7,.2,1) both}
-.slide[hidden]{display:none}
-@keyframes scene-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.brand{display:inline-block;color:inherit;text-decoration:none;font:600 16px var(--serif);letter-spacing:1px}
+.language-switch{display:flex;align-items:center;gap:9px;color:var(--muted);font:500 14px var(--serif)}
+.language-switch a{color:inherit;text-decoration:none;text-underline-offset:4px}
+.language-switch a[aria-current="page"]{color:var(--forest);text-decoration:underline}
+.slide{display:grid;align-content:center;min-height:calc(100svh - 100px);padding:50px 0 44px;scroll-margin-top:18px}
 .cover{position:relative;isolation:isolate;grid-template-columns:.92fr 1.08fr;align-items:center;gap:clamp(38px,7vw,100px)}
-.cover-copy{position:relative;z-index:1;padding:20px 0 28px}
+.cover-toran{position:relative;grid-column:1 / -1;grid-row:1;width:100%;height:clamp(100px,19vw,230px);margin:0;overflow:hidden;pointer-events:none}
+.cover-toran img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%;transform-origin:center top;animation:toran-sway 5.6s ease-in-out infinite alternate}
+.toran-credit{margin:12px 0 0;text-align:right;font:10px/1.2 var(--serif)}
+.toran-credit a{color:var(--muted);pointer-events:auto;text-decoration:underline;text-underline-offset:2px}
+@keyframes toran-sway{from{transform:translateY(-1px)}to{transform:translateY(1px)}}
+.cover-copy{position:relative;z-index:1;grid-column:1;grid-row:2;padding:20px 0 28px}
 .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--clay);font-size:15px}
 .eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}
 .cover h1{max-width:500px;margin:0;color:var(--forest);font:400 76px/.83 var(--serif)}
+.cover h1 .cover-title-first{color:var(--forest);font-style:normal}
 .cover h1 span{display:block;color:var(--clay);font-style:italic}
 .cover-names{margin:28px 0 4px;color:var(--forest);font-size:35px;line-height:1.55}
 .cover-names .amp{padding:0 8px;color:var(--gold);font:500 26px var(--serif)}
 .cover-blessing{max-width:430px;margin:16px 0 24px;color:var(--muted);font-size:17px;line-height:1.9}
-.open-button,.text-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding:0 21px;border:1px solid var(--forest);background:var(--forest);color:var(--white);text-decoration:none;font:500 15px var(--serif);letter-spacing:.3px;cursor:pointer;transition:background .22s ease,color .22s ease}
-.open-button:hover,.text-button:hover{background:var(--clay);border-color:var(--clay)}
-.open-button:disabled{opacity:.7;cursor:wait}
-.button-arrow{font:22px var(--serif);line-height:1}
-.story.is-opening .photo-composition{animation:photo-reveal .9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes photo-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .photo-frame{position:relative;margin:0;overflow:hidden;background:#d9d4c6}
-.cover-image{height:min(64svh,650px);min-height:410px}
+.cover-image{grid-column:2;grid-row:2;height:min(64svh,650px);min-height:410px}
 .photo-frame img{display:block;width:100%;height:100%;object-fit:cover}
 .cover-image img{object-position:center 44%;animation:photo-in 1.2s ease both}
 @keyframes photo-in{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 .cover-image:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,rgba(18,42,37,.62));pointer-events:none}
-.marigold-garlands,.edge-petals{position:absolute;inset:0;pointer-events:none}
-.marigold-garlands{z-index:2;overflow:hidden}
-.marigold-garland{position:absolute;top:0;width:90px;height:110px;transform-origin:top center;animation:garland-sway 5.4s ease-in-out infinite alternate}
-.marigold-garland-left{left:0}
-.marigold-garland-right{right:0;animation-delay:-2.7s}
-.marigold-garland-string{position:absolute;inset:0;display:block}
-.marigold-garland-right .marigold-garland-string{transform:scaleX(-1)}
-.marigold-garland-string:before{content:"";position:absolute;top:0;left:10px;width:62px;height:88px;border-right:1px solid rgba(181,141,80,.8);border-bottom:1px solid rgba(181,141,80,.8);border-bottom-right-radius:54px}
-.marigold-flower{position:absolute;color:#d77721;font:24px/1 Georgia,serif;text-shadow:0 1px 2px rgba(83,48,20,.18)}
-.marigold-flower:nth-child(1){top:10px;left:3px}
-.marigold-flower:nth-child(2){top:31px;left:20px;color:#efad3d}
-.marigold-flower:nth-child(3){top:57px;left:43px;color:#c75d32}
-.marigold-flower:nth-child(4){top:78px;left:59px;color:#e49a2d}
-@keyframes garland-sway{from{rotate:-2deg}to{rotate:2deg}}
-.edge-petals{z-index:3;overflow:hidden}
-.edge-petal{position:absolute;top:-18px;display:block;width:8px;height:13px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#f4c35d,#c85d30);opacity:0;animation:petal-fall var(--duration) linear var(--delay) infinite}
-.edge-petal:nth-child(1){left:4%;--fall:70svh;--drift:28px;--duration:9s;--delay:-3s}
-.edge-petal:nth-child(2){left:12%;--fall:62svh;--drift:-18px;--duration:11s;--delay:-7s}
-.edge-petal:nth-child(3){right:4%;--fall:74svh;--drift:-26px;--duration:10s;--delay:-5s}
-.edge-petal:nth-child(4){right:12%;--fall:58svh;--drift:20px;--duration:8s;--delay:-1s}
-@keyframes petal-fall{0%{opacity:0;transform:translate3d(0,-12px,0) rotate(0)}12%{opacity:.75}88%{opacity:.65}100%{opacity:0;transform:translate3d(var(--drift),var(--fall),0) rotate(320deg)}}
-.button-bloom{position:absolute;top:50%;left:50%;z-index:2;width:0;height:0;pointer-events:none}
-.button-bloom i{position:absolute;display:block;width:8px;height:13px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#f4c35d,#c85d30);opacity:0}
-.cover.is-opening #open-invitation .button-bloom i{animation:button-bloom .68s ease-out var(--delay) both}
-.button-bloom i:nth-child(1){--x:-27px;--y:-18px;--turn:-42deg;--delay:0s}
-.button-bloom i:nth-child(2){--x:26px;--y:-21px;--turn:45deg;--delay:.02s}
-.button-bloom i:nth-child(3){--x:-34px;--y:5px;--turn:120deg;--delay:.04s}
-.button-bloom i:nth-child(4){--x:34px;--y:6px;--turn:55deg;--delay:.01s}
-.button-bloom i:nth-child(5){--x:-22px;--y:24px;--turn:210deg;--delay:.03s}
-.button-bloom i:nth-child(6){--x:21px;--y:24px;--turn:145deg;--delay:.05s}
-.button-bloom i:nth-child(7){--x:-5px;--y:-31px;--turn:-15deg;--delay:.02s}
-.button-bloom i:nth-child(8){--x:7px;--y:31px;--turn:175deg;--delay:.04s}
-@keyframes button-bloom{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--turn)) scale(1)}}
-.cover.is-opening .cover-copy{animation:cover-copy-exit .48s ease both}
-.cover.is-opening .cover-image img{transform:scale(1.025);transition:transform .68s ease}
-@keyframes cover-copy-exit{to{opacity:0;transform:translateY(-8px)}}
 .photo-caption{position:absolute;z-index:1;right:18px;bottom:15px;left:18px;color:white;font:italic 22px var(--serif);text-align:right}
-.slide-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
-.slide-footer-note{color:var(--muted);font:italic 18px var(--serif)}
-.slide-controls{display:flex;align-items:center;gap:18px}
-.slide-control{display:inline-flex;align-items:center;gap:9px;padding:8px 0;border:0;background:transparent;color:var(--forest);font:500 15px var(--serif);cursor:pointer}
-.slide-control:hover{color:var(--clay)}
-.slide-control .arrow{font-size:20px}
+.slide-footer-note{display:block;margin-top:16px;color:var(--muted);font:italic 18px var(--serif)}
+.family-note{margin:28px 0 0;color:var(--muted);font:italic 18px var(--serif);text-align:center}
 .story{grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(48px,8vw,112px)}
-.story .slide-footer{grid-column:1 / -1;width:100%}
 .photo-composition{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:8px;margin:0;width:min(100%,620px);height:min(58svh,600px);min-height:380px}
 .photo-entry{position:relative;min-width:0;min-height:0;margin:0;overflow:hidden;background:#d9d4c6}
 .portrait-entry{grid-column:1;grid-row:1}
@@ -110,6 +65,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 .photo-overlay{position:absolute;z-index:1;inset:auto 5px 5px;padding:48px 16px 18px;color:var(--white);background:linear-gradient(transparent,rgba(18,42,37,.84))}
 .photo-overlay .eyebrow{margin:0 0 7px;color:var(--white)}
 .photo-title{margin:0;color:var(--white);font:500 32px/1.05 var(--serif)}
+.photo-title .story-title-first{color:var(--white);font-style:normal}
 .photo-title span{display:block;color:#f1d5a5;font-style:italic}
 .names-overlay .names-marathi{margin:0;color:var(--white);font-size:clamp(16px,2vw,22px);line-height:1.65}
 .names-overlay .conjunction{color:#f1d5a5}
@@ -122,6 +78,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 .flourish{margin:20px 0;color:var(--gold);font:23px var(--serif);letter-spacing:8px}
 .event-slide{align-content:start}
 .event-heading{margin:4px 0 34px;text-align:center}
+.event-heading .event-title-first{color:var(--forest);font-style:normal}
 .event-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:start;gap:clamp(36px,7vw,90px)}
 .event-list{border-top:1px solid var(--line)}
 .event-item{display:grid;grid-template-columns:85px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -147,6 +104,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 @media(max-width:850px){.invitation{padding:14px 28px 22px}.cover{gap:34px}.cover h1{font-size:64px}.cover-names{font-size:30px}.story{gap:38px}.story-copy h2,.event-heading{font-size:42px}.photo-composition{min-height:380px}.event-grid{gap:34px}}
 @media(max-width:640px){.invitation{padding:10px 19px 22px}.sitebar{min-height:48px}.brand{font-size:14px}.progress{gap:5px}.progress button{width:23px;height:23px}.slide{min-height:calc(100svh - 88px);padding:24px 0 12px}.cover{grid-template-columns:1fr;gap:23px;align-content:start}.cover-copy{padding:8px 0 0}.eyebrow{margin-bottom:13px;font-size:14px}.cover h1{font-size:57px}.cover-names{margin:18px 0 0;font-size:28px}.cover-blessing{margin:8px 0 17px;font-size:15px;line-height:1.8}.open-button{min-height:47px}.cover-image{height:44svh;min-height:250px;max-height:430px}.photo-caption{font-size:18px}.slide-footer{margin-top:20px}.slide-footer-note{font-size:15px}.story{grid-template-columns:1fr;gap:25px;align-content:start}.photo-composition{width:100%;height:47svh;min-height:270px;max-height:430px}.portrait-photo{width:75%}.hands-photo{bottom:18px;width:36%;height:38%;border-width:5px}.story-copy{padding:0}.story-copy h2,.event-heading{font-size:38px}.story-copy .names-marathi{margin:14px 0 10px;font-size:21px}.story-copy .blessing{font-size:15px;line-height:1.85}.flourish{margin:12px 0}.event-slide{min-height:0}.event-heading{margin:4px 0 23px}.event-grid{grid-template-columns:1fr;gap:22px}.event-item{grid-template-columns:75px 1fr;padding:15px 0}.event-day{font-size:15px}.event-item h3{font-size:17px}.venue-name{font-size:27px}.map{height:190px}.countdown-row{align-items:flex-start;flex-direction:column;gap:10px;margin-top:18px;padding:13px 0}.countdown{width:100%;justify-content:space-between}.countdown-unit{min-width:40px}.countdown-unit strong{font-size:22px}.event-bottom{align-items:flex-start;flex-direction:column;gap:12px}.slide-footer{margin-top:18px}}
 @media(max-width:380px){.invitation{padding-right:14px;padding-left:14px}.cover h1{font-size:51px}.cover-names{font-size:25px}.page-count{font-size:13px}.event-item{grid-template-columns:65px 1fr;gap:10px}.countdown{gap:5px}}
+@media(max-width:640px){.cover-toran{grid-column:1;grid-row:1;height:100px}.cover-copy{grid-column:1;grid-row:2}.cover-image{grid-column:1;grid-row:3}}
 @media(max-width:640px){.cover-image{height:36svh;min-height:230px;max-height:360px}.photo-composition{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:0;max-height:none;gap:18px}.photo-entry{grid-column:1;grid-row:auto;aspect-ratio:9/16}.photo-entry>.photo-frame{height:100%;width:100%;object-fit:cover}.photo-overlay{padding:48px 15px 16px}.photo-title{font-size:30px}.names-overlay .names-marathi{font-size:21px;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -154,158 +112,210 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offse
 <body>
 <main class="invitation">
 <header class="sitebar">
-<a class="brand" href="#cover" data-go="0">SHUBHAM + SHEETAL</a>
-<div class="page-count"><strong id="current-page">01</strong> <span>/ 03</span></div>
-<nav class="progress" aria-label="Invitation pages">
-<button type="button" data-go="0" aria-label="Cover" aria-current="step">01</button>
-<button type="button" data-go="1" aria-label="The couple">02</button>
-<button type="button" data-go="2" aria-label="Date and venue">03</button>
+<span class="brand">SHUBHAM + SHEETAL</span>
+<nav class="language-switch" aria-label="Language">
+<a href="?lang=mr" lang="mr" data-language="mr">मराठी</a>
+<span aria-hidden="true">|</span>
+<a href="?lang=kn" lang="kn" data-language="kn">ಕನ್ನಡ</a>
 </nav>
 </header>
-<div id="slide-announcement" class="sr-only" aria-live="polite"></div>
 
-<section class="slide cover is-active" id="cover" data-slide="0" aria-labelledby="cover-title">
+<section class="slide cover" id="cover" aria-labelledby="cover-title">
+<figure class="cover-toran">
+<img src="./toran.png" alt="">
+</figure>
 <div class="cover-copy">
-<p class="eyebrow">॥ श्री गणेशाय नमः ॥</p>
+<p class="eyebrow" data-i18n="ganeshMantra">॥ श्री गणेशाय नमः ॥</p>
 <h1 id="cover-title">Wedding <span>Invitation</span></h1>
-<p class="cover-names">शुभम <span class="amp">&amp;</span> शीतल</p>
-<p class="cover-blessing">ईश्वराच्या कृपेने आणि आपणा सर्वांच्या आशीर्वादाने, आमच्या आनंदाच्या क्षणी सहभागी व्हा.</p>
-<button class="open-button" id="open-invitation" type="button">Open invitation <span class="button-arrow" aria-hidden="true">↗</span><span class="button-bloom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+<p class="cover-names"><span data-i18n="groomShort">शुभम</span> <span class="amp">&amp;</span> <span data-i18n="brideShort">शीतल</span></p>
+<p class="cover-blessing" data-i18n="coverBlessing">ईश्वराच्या कृपेने आणि आपणा सर्वांच्या आशीर्वादाने, आमच्या आनंदाच्या क्षणी सहभागी व्हा.</p>
 </div>
 <figure class="photo-frame cover-image">
-<img src="./IMG_6208.jpg" alt="शुभम आणि शीतल सूर्यास्ताच्या पार्श्वभूमीवर एकमेकांसमोर उभे आहेत" fetchpriority="high">
-<div class="marigold-garlands" aria-hidden="true">
-<span class="marigold-garland marigold-garland-left"><span class="marigold-garland-string"><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i></span></span>
-<span class="marigold-garland marigold-garland-right"><span class="marigold-garland-string"><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i><i class="marigold-flower">✿</i></span></span>
-</div>
-<div class="edge-petals" aria-hidden="true"><i class="edge-petal"></i><i class="edge-petal"></i><i class="edge-petal"></i><i class="edge-petal"></i></div>
+<img src="./IMG_6208.jpg" alt="शुभम आणि शीतल सूर्यास्ताच्या पार्श्वभूमीवर उभे आहेत" data-i18n-alt="coverPhotoAlt" fetchpriority="high">
 <figcaption class="photo-caption">A promise, a beginning.</figcaption>
 </figure>
 </section>
 
-<section class="slide story" id="our-story" data-slide="1" aria-labelledby="story-title" hidden>
-<div class="photo-composition" role="group" aria-label="शुभम आणि शीतल यांची छायाचित्रे">
+<section class="slide story" id="our-story" aria-labelledby="story-title">
+<div class="photo-composition" role="group" aria-label="शुभम आणि शीतल यांची छायाचित्रे" data-i18n-aria-label="photoGalleryLabel">
 <figure class="photo-entry portrait-entry">
 <figcaption class="photo-overlay"><p class="eyebrow">A new chapter</p><h2 class="photo-title" id="story-title">Two hearts, <span>one journey.</span></h2></figcaption>
-<img class="photo-frame portrait-photo" src="./IMG_6225.jpg" alt="शुभम आणि शीतल यांचे हात एकमेकांत गुंफलेले">
+<img class="photo-frame portrait-photo" src="./IMG_6225.jpg" alt="एकमेकांचे हात धरलेले शुभम आणि शीतल" data-i18n-alt="handsPhotoAlt">
 </figure>
 <figure class="photo-entry detail-entry">
-<figcaption class="photo-overlay names-overlay"><p class="names-marathi">चि. शुभम शंकर पाटील<br><span class="conjunction">आणि</span><br>चि. सौ. कां. शीतल सुभाष हंचनाळ</p></figcaption>
-<img class="photo-frame detail-photo" src="./IMG_6056.jpg" alt="एकमेकांच्या कपाळाला कपाळ लावून हसणारे शुभम आणि शीतल">
+<figcaption class="photo-overlay names-overlay"><p class="names-marathi"><span data-i18n="groomName">चि. शुभम शंकर पाटील</span><br><span class="conjunction" data-i18n="and">आणि</span><br><span data-i18n="brideName">चि. सौ. कां. शीतल सुभाष हंचनाळ</span></p></figcaption>
+<img class="photo-frame detail-photo" src="./IMG_6056.jpg" alt="एकमेकांच्या कपाळाला कपाळ लावून हसणारे शुभम आणि शीतल" data-i18n-alt="couplePhotoAlt">
 </figure>
 </div>
 <div class="story-copy">
-<p class="blessing">आमच्या जीवनातील एका सुंदर नव्या पर्वाची सुरुवात होत आहे. या मंगलक्षणाचे साक्षीदार होण्यासाठी आपण सहकुटुंब सहपरिवार उपस्थित राहावे, ही सस्नेह विनंती.</p>
+<p class="blessing" data-i18n="storyBlessing">आमच्या जीवनातील एका सुंदर नव्या पर्वाची सुरुवात होत आहे. या मंगलक्षणाचे साक्षीदार होण्यासाठी आपण सहकुटुंब सहपरिवार उपस्थित राहावे, ही सस्नेह विनंती.</p>
 <p class="flourish" aria-hidden="true">✧ ❀ ✧</p>
+<p class="slide-footer-note" data-i18n="storyFooter">आपले आशीर्वाद हीच अनमोल भेट.</p>
 </div>
-<footer class="slide-footer">
-<span class="slide-footer-note">आपले आशीर्वाद हीच अनमोल भेट.</span>
-<div class="slide-controls">
-<button class="slide-control" type="button" data-previous><span class="arrow" aria-hidden="true">←</span> Back</button>
-<button class="open-button" type="button" data-next>विवाहस्थळ आणि वेळ <span class="button-arrow" aria-hidden="true">→</span></button>
-</div>
-</footer>
 </section>
 
-<section class="slide event-slide" id="celebration" data-slide="2" aria-labelledby="event-title" hidden>
+<section class="slide event-slide" id="celebration" aria-labelledby="event-title">
 <h2 class="event-heading" id="event-title">The <span>celebration</span></h2>
 <div class="event-grid">
-<div class="event-list" aria-label="समारंभाचे दिवस">
+<div class="event-list" aria-label="समारंभाचे दिवस" data-i18n-aria-label="eventListLabel">
 <article class="event-item">
 <div class="event-day">19<br>JANUARY</div>
-<div><h3>हळद / संगीत समारंभ</h3><p>मंगळवार, १९ जानेवारी २०२७<br>सायंकाळी</p></div>
+<div><h3 data-i18n="haldiTitle">हळद / संगीत समारंभ</h3><p><span data-i18n="tuesday">मंगळवार</span>, <span data-i18n="date19">१९</span> <span data-i18n="january">जानेवारी</span> <span data-i18n="year">२०२७</span><br><span data-i18n="evening">सायंकाळी</span></p></div>
 </article>
 <article class="event-item">
 <div class="event-day">20<br>JANUARY</div>
-<div><h3>विवाह सोहळा</h3><p>बुधवार, २० जानेवारी २०२७<br>शुभमुहूर्त: लवकरच कळविण्यात येईल</p></div>
+<div><h3 data-i18n="weddingTitle">विवाह सोहळा</h3><p><span data-i18n="wednesday">बुधवार</span>, <span data-i18n="date20">२०</span> <span data-i18n="january">जानेवारी</span> <span data-i18n="year">२०२७</span><br><span data-i18n="muhurta">शुभमुहूर्त: लवकरच कळविण्यात येईल</span></p></div>
 </article>
 <div class="venue-block">
-<p class="venue-label">विवाहस्थळ</p>
-<h3 class="venue-name">रामरत्न मंगल कार्यालय</h3>
-<p class="venue-location">कबनूर, महाराष्ट्र</p>
-<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ramratn%20Mangal%20Karyalay%2C%20Kabnur" target="_blank" rel="noopener">नकाशात स्थळ पहा <span aria-hidden="true">↗</span></a>
-<iframe class="map" title="रामरत्न मंगल कार्यालयाचा नकाशा" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30570.194249436325!2d74.40378419093341!3d16.713160880042633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc11d007f30a4b3%3A0xb9dbe0799f4dccbf!2z4KSw4KS-4KSu4KSw4KSk4KWN4KSoIOCkruCkguCkl-CksiDgpJXgpL7gpLDgpY3gpK_gpL7gpLLgpK8gUmFtcmF0biBNYW5nYWwgSGFsbA!5e0!3m2!1sen!2sin!4v1797591428954!5m2!1sen!2sin" allowfullscreen></iframe>
+<p class="venue-label" data-i18n="venueLabel">विवाहस्थळ</p>
+<h3 class="venue-name" data-i18n="venueName">रामरत्न मंगल कार्यालय</h3>
+<p class="venue-location" data-i18n="venueLocation">कबनूर, महाराष्ट्र</p>
+<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ramratn%20Mangal%20Karyalay%2C%20Kabnur" target="_blank" rel="noopener"><span data-i18n="mapLink">नकाशात स्थळ पहा</span> <span aria-hidden="true">↗</span></a>
+<iframe class="map" title="रामरत्न मंगल कार्यालयाचा नकाशा" data-i18n-title="mapTitle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30570.194249436325!2d74.40378419093341!3d16.713160880042633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc11d007f30a4b3%3A0xb9dbe0799f4dccbf!2z4KSw4KS-4KSu4KSw4KSk4KWN4KSoIOCkruCkguCkl-CksiDgpJXgpL7gpLDgpY3gpK_gpL7gpLLgpK8gUmFtcmF0biBNYW5nYWwgSGFsbA!5e0!3m2!1sen!2sin!4v1797591428954!5m2!1sen!2sin" allowfullscreen></iframe>
 </div>
 </div>
 <div>
 <p class="eyebrow">Counting down to forever</p>
 <div class="countdown-row">
 <h3 class="countdown-title">Wedding Countdown</h3>
-<div class="countdown" id="timer" aria-label="Wedding countdown to the ceremony">
-<div class="countdown-unit"><strong>--</strong><small>दिवस</small></div>
-<div class="countdown-unit"><strong>--</strong><small>तास</small></div>
-<div class="countdown-unit"><strong>--</strong><small>मिनिटे</small></div>
-<div class="countdown-unit"><strong>--</strong><small>सेकंद</small></div>
+<div class="countdown" id="timer" aria-label="Wedding countdown to the ceremony" data-i18n-aria-label="countdownLabel">
+<div class="countdown-unit"><strong>--</strong><small data-i18n="days">दिवस</small></div>
+<div class="countdown-unit"><strong>--</strong><small data-i18n="hours">तास</small></div>
+<div class="countdown-unit"><strong>--</strong><small data-i18n="minutes">मिनिटे</small></div>
+<div class="countdown-unit"><strong>--</strong><small data-i18n="seconds">सेकंद</small></div>
 </div>
 </div>
 <div class="event-bottom">
-<p>आपली उपस्थिती आणि शुभाशीर्वाद<br>आमच्यासाठी अनमोल भेट!</p>
-<a class="whatsapp-link" href="https://wa.me/919922141642?text=%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%AE%20%E0%A4%86%E0%A4%A3%E0%A4%BF%20%E0%A4%B6%E0%A5%80%E0%A4%A4%E0%A4%B2%20%E0%A4%AF%E0%A4%BE%E0%A4%82%E0%A4%9A%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%E0%A4%BE%E0%A4%B8%E0%A4%BE%E0%A4%A0%E0%A5%80%20%E0%A4%89%E0%A4%AA%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%95%E0%A4%B3%E0%A4%B5%E0%A4%A4%20%E0%A4%86%E0%A4%B9%E0%A5%87.">WhatsApp वर कळवा <span aria-hidden="true">↗</span></a>
+<p><span data-i18n="eventInvite">आपली उपस्थिती आणि शुभाशीर्वाद</span><br><span data-i18n="eventGift">आमच्यासाठी अनमोल भेट!</span></p>
+<a class="whatsapp-link" id="whatsapp-rsvp" href="https://wa.me/919922141642"><span data-i18n="whatsappLink">WhatsApp वर कळवा</span> <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </div>
-<footer class="slide-footer">
-<span class="slide-footer-note">— पाटील व हंचनाळ परिवार</span>
-<div class="slide-controls">
-<button class="slide-control" type="button" data-previous><span class="arrow" aria-hidden="true">←</span> Back</button>
-</div>
-</footer>
+<p class="family-note" data-i18n="family">— पाटील व हंचनाळ परिवार</p>
 </section>
+<p class="toran-credit"><a href="https://www.vecteezy.com/free-png/toran-marigold-decoration" target="_blank" rel="noopener">Toran artwork: Vecteezy</a></p>
 </main>
 <script>
-const slides = Array.from(document.querySelectorAll('[data-slide]'));
-const progressButtons = Array.from(document.querySelectorAll('.progress [data-go]'));
-const pageCounter = document.getElementById('current-page');
-const announcement = document.getElementById('slide-announcement');
-const openButton = document.getElementById('open-invitation');
-const coverSlide = document.getElementById('cover');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let activeIndex = 0;
-
-function showSlide(index) {
-  if (index < 0 || index >= slides.length || index === activeIndex) return;
-  slides[activeIndex].hidden = true;
-  slides[activeIndex].classList.remove('is-active');
-  activeIndex = index;
-  slides[activeIndex].hidden = false;
-  slides[activeIndex].classList.add('is-active');
-  if (activeIndex === 0) {
-    slides[0].classList.remove('is-opening');
-    slides[1].classList.remove('is-opening');
-    openButton.disabled = false;
+const translations = {
+  mr: {
+    pageTitle: 'शुभम & शीतल | Wedding Invitation',
+    metaDescription: 'शुभम आणि शीतल यांच्या विवाह सोहळ्याचे सस्नेह निमंत्रण.',
+    openGraphDescription: 'आमच्या आनंदाच्या क्षणी सहभागी व्हा. शुभम आणि शीतल यांचा विवाह सोहळा.',
+    ganeshMantra: '॥ श्री गणेशाय नमः ॥',
+    coverBlessing: 'ईश्वराच्या कृपेने आणि आपणा सर्वांच्या आशीर्वादाने, आमच्या आनंदाच्या क्षणी सहभागी व्हा.',
+    groomShort: 'शुभम',
+    brideShort: 'शीतल',
+    coverPhotoAlt: 'शुभम आणि शीतल सूर्यास्ताच्या पार्श्वभूमीवर उभे आहेत',
+    photoGalleryLabel: 'शुभम आणि शीतल यांची छायाचित्रे',
+    handsPhotoAlt: 'एकमेकांचे हात धरलेले शुभम आणि शीतल',
+    couplePhotoAlt: 'एकमेकांच्या कपाळाला कपाळ लावून हसणारे शुभम आणि शीतल',
+    groomName: 'चि. शुभम शंकर पाटील',
+    brideName: 'चि. सौ. कां. शीतल सुभाष हंचनाळ',
+    and: 'आणि',
+    storyBlessing: 'आमच्या जीवनातील एका सुंदर नव्या पर्वाची सुरुवात होत आहे. या मंगलक्षणाचे साक्षीदार होण्यासाठी आपण सहकुटुंब सहपरिवार उपस्थित राहावे, ही सस्नेह विनंती.',
+    storyFooter: 'आपले आशीर्वाद हीच अनमोल भेट.',
+    eventListLabel: 'समारंभाचे दिवस',
+    haldiTitle: 'हळद / संगीत समारंभ',
+    tuesday: 'मंगळवार',
+    date19: '१९',
+    date20: '२०',
+    january: 'जानेवारी',
+    year: '२०२७',
+    evening: 'सायंकाळी',
+    weddingTitle: 'विवाह सोहळा',
+    wednesday: 'बुधवार',
+    muhurta: 'शुभमुहूर्त: लवकरच कळविण्यात येईल',
+    venueLabel: 'विवाहस्थळ',
+    venueName: 'रामरत्न मंगल कार्यालय',
+    venueLocation: 'कबनूर, महाराष्ट्र',
+    mapLink: 'नकाशात स्थळ पहा',
+    mapTitle: 'रामरत्न मंगल कार्यालयाचा नकाशा',
+    countdownLabel: 'Wedding countdown to the ceremony',
+    days: 'दिवस',
+    hours: 'तास',
+    minutes: 'मिनिटे',
+    seconds: 'सेकंद',
+    eventInvite: 'आपली उपस्थिती आणि शुभाशीर्वाद',
+    eventGift: 'आमच्यासाठी अनमोल भेट!',
+    whatsappLink: 'WhatsApp वर कळवा',
+    family: '— पाटील व हंचनाळ परिवार',
+    rsvpMessage: 'शुभम आणि शीतल यांच्या विवाहासाठी उपस्थिती कळवत आहे.'
+  },
+  kn: {
+    pageTitle: 'ಶುಭಂ & ಶೀತಲ್ | Wedding Invitation',
+    metaDescription: 'ಶುಭಂ ಮತ್ತು ಶೀತಲ್ ಅವರ ವಿವಾಹ ಸಮಾರಂಭಕ್ಕೆ ಆತ್ಮೀಯ ಆಹ್ವಾನ.',
+    openGraphDescription: 'ನಮ್ಮ ಸಂತೋಷದ ಕ್ಷಣದಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ. ಶುಭಂ ಮತ್ತು ಶೀತಲ್ ಅವರ ವಿವಾಹ ಸಮಾರಂಭ.',
+    ganeshMantra: '॥ ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ ॥',
+    coverBlessing: 'ದೇವರ ಕೃಪೆ ಮತ್ತು ನಿಮ್ಮೆಲ್ಲರ ಆಶೀರ್ವಾದದಿಂದ, ನಮ್ಮ ಸಂತೋಷದ ಕ್ಷಣದಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.',
+    groomShort: 'ಶುಭಂ',
+    brideShort: 'ಶೀತಲ್',
+    coverPhotoAlt: 'ಸೂರ್ಯಾಸ್ತದ ಹಿನ್ನೆಲೆಯಲ್ಲೊಬ್ಬರ ಎದುರು ಒಬ್ಬರು ನಿಂತಿರುವ ಶುಭಂ ಮತ್ತು ಶೀತಲ್',
+    photoGalleryLabel: 'ಶುಭಂ ಮತ್ತು ಶೀತಲ್ ಅವರ ಚಿತ್ರಗಳು',
+    handsPhotoAlt: 'ಒಬ್ಬರ ಕೈ ಹಿಡಿದಿರುವ ಶುಭಂ ಮತ್ತು ಶೀತಲ್',
+    couplePhotoAlt: 'ಸೂರ್ಯಾಸ್ತದಲ್ಲಿ ಪರಸ್ಪರ ಹಣೆ ತಾಗಿಸಿಕೊಂಡಿರುವ ಶುಭಂ ಮತ್ತು ಶೀತಲ್',
+    groomName: 'ಶುಭಂ ಶಂಕರ ಪಾಟೀಲ್',
+    brideName: 'ಶೀತಲ್ ಸುಭಾಷ್ ಹಂಚನಾಳ',
+    and: 'ಮತ್ತು',
+    storyBlessing: 'ನಮ್ಮ ಜೀವನದ ಸುಂದರ ಹೊಸ ಅಧ್ಯಾಯದ ಶುಭಾರಂಭದ ಈ ಮಂಗಳ ಕ್ಷಣಕ್ಕೆ, ಕುಟುಂಬ ಸಮೇತರಾಗಿ ಆಗಮಿಸಿ ನಮ್ಮ ಸಂತೋಷವನ್ನು ಹೆಚ್ಚಿಸಬೇಕೆಂದು ಹೃತ್ಪೂರ್ವಕವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ.',
+    storyFooter: 'ನಿಮ್ಮ ಆಗಮನ ಮತ್ತು ಆಶೀರ್ವಾದವೇ ನಮಗೆ ಅಮೂಲ್ಯ ಉಡುಗೊರೆ.',
+    eventListLabel: 'ಸಮಾರಂಭದ ದಿನಾಂಕಗಳು',
+    haldiTitle: 'ಅರಿಶಿನ / ಸಂಗೀತ ಸಮಾರಂಭ',
+    tuesday: 'ಮಂಗಳವಾರ',
+    date19: '೧೯',
+    date20: '೨೦',
+    january: 'ಜನವರಿ',
+    year: '೨೦೨೭',
+    evening: 'ಸಂಜೆ',
+    weddingTitle: 'ವಿವಾಹ ಸಮಾರಂಭ',
+    wednesday: 'ಬುಧವಾರ',
+    muhurta: 'ಶುಭ ಮುಹೂರ್ತ: ಶೀಘ್ರದಲ್ಲೇ ತಿಳಿಸಲಾಗುವುದು',
+    venueLabel: 'ವಿವಾಹ ಸ್ಥಳ',
+    venueName: 'ರಾಮರತ್ನ ಮಂಗಳ ಕಾರ್ಯಾಲಯ',
+    venueLocation: 'ಕಬನೂರು, ಮಹಾರಾಷ್ಟ್ರ',
+    mapLink: 'ನಕ್ಷೆಯಲ್ಲಿ ಸ್ಥಳ ನೋಡಿ',
+    mapTitle: 'ರಾಮರತ್ನ ಮಂಗಳ ಕಾರ್ಯಾಲಯದ ನಕ್ಷೆ',
+    countdownLabel: 'Wedding countdown to the ceremony',
+    days: 'ದಿನಗಳು',
+    hours: 'ಗಂಟೆಗಳು',
+    minutes: 'ನಿಮಿಷಗಳು',
+    seconds: 'ಸೆಕೆಂಡುಗಳು',
+    eventInvite: 'ನಿಮ್ಮ ಆಗಮನ ಮತ್ತು ಆಶೀರ್ವಾದ',
+    eventGift: 'ನಮಗೆ ಅಮೂಲ್ಯ ಉಡುಗೊರೆ!',
+    whatsappLink: 'WhatsApp ಮೂಲಕ ತಿಳಿಸಿ',
+    family: '— ಪಾಟೀಲ್ ಮತ್ತು ಹಂಚನಾಳ ಕುಟುಂಬ',
+    rsvpMessage: 'ಶುಭಂ ಮತ್ತು ಶೀತಲ್ ಅವರ ವಿವಾಹ ಸಮಾರಂಭಕ್ಕೆ ನಾನು ಹಾಜರಾಗುವುದಾಗಿ ತಿಳಿಸುತ್ತಿದ್ದೇನೆ.'
   }
-  progressButtons.forEach((button, buttonIndex) => {
-    if (buttonIndex === activeIndex) button.setAttribute('aria-current', 'step');
-    else button.removeAttribute('aria-current');
-  });
-  pageCounter.textContent = String(activeIndex + 1).padStart(2, '0');
-  announcement.textContent = `Invitation page ${activeIndex + 1} of ${slides.length}`;
-  window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
-}
+};
 
-document.querySelectorAll('[data-go]').forEach((button) => {
-  button.addEventListener('click', () => showSlide(Number(button.dataset.go)));
-});
-document.querySelectorAll('[data-next]').forEach((button) => {
-  button.addEventListener('click', () => showSlide(activeIndex + 1));
-});
-document.querySelectorAll('[data-previous]').forEach((button) => {
-  button.addEventListener('click', () => showSlide(activeIndex - 1));
-});
+const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+const language = requestedLanguage === 'kn' ? 'kn' : 'mr';
+const copy = translations[language];
+document.documentElement.lang = language;
+document.title = copy.pageTitle;
+document.querySelector('meta[name="description"]').content = copy.metaDescription;
+document.querySelector('meta[property="og:title"]').content = copy.pageTitle;
+document.querySelector('meta[property="og:description"]').content = copy.openGraphDescription;
 
-openButton.addEventListener('click', (event) => {
-  const button = event.currentTarget;
-  button.disabled = true;
-  coverSlide.classList.add('is-opening');
-  slides[1].classList.add('is-opening');
-  window.setTimeout(() => showSlide(1), reducedMotion ? 0 : 680);
+document.querySelectorAll('[data-i18n]').forEach((element) => {
+  const translation = copy[element.dataset.i18n];
+  if (translation !== undefined) element.textContent = translation;
 });
-
-document.addEventListener('keydown', (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.key === 'ArrowRight' && activeIndex < slides.length - 1) showSlide(activeIndex + 1);
-  if (event.key === 'ArrowLeft' && activeIndex > 0) showSlide(activeIndex - 1);
+document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+  const translation = copy[element.dataset.i18nAlt];
+  if (translation !== undefined) element.alt = translation;
 });
+document.querySelectorAll('[data-i18n-title]').forEach((element) => {
+  const translation = copy[element.dataset.i18nTitle];
+  if (translation !== undefined) element.title = translation;
+});
+document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+  const translation = copy[element.dataset.i18nAriaLabel];
+  if (translation !== undefined) element.setAttribute('aria-label', translation);
+});
+document.querySelectorAll('[data-language]').forEach((link) => {
+  if (link.dataset.language === language) link.setAttribute('aria-current', 'page');
+});
+document.getElementById('whatsapp-rsvp').href = `https://wa.me/919922141642?text=${encodeURIComponent(copy.rsvpMessage)}`;
 
 const weddingDate = new Date('2027-01-20T10:00:00+05:30').getTime();
 function updateCountdown() {
