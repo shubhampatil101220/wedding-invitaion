@@ -72,24 +72,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offse
 .section-intro{margin:0 auto 25px;color:var(--muted);font:italic 14px/1.6 var(--serif);text-align:center}
 .scroll-device{position:relative;width:min(100%,520px);margin:18px 0 19px;padding:0 17px}
 .golden-rod{position:absolute;z-index:3;top:0;left:9px;width:calc(100% - 18px);height:12px;border:1px solid #9a753d;border-radius:10px;background:linear-gradient(#f2dba2,#b38a43 45%,#e8c878 70%,#9d743e);box-shadow:0 3px 5px #5a361d28}
-.scroll-roll{position:relative;display:flex;min-height:96px;align-items:center;justify-content:center;overflow:hidden;border:1px solid #d8bf8e;border-top:0;background:linear-gradient(90deg,#dbc99e,#fff8e9 10%,#fffaf2 50%,#fff1d9 90%,#cfb782);transition:min-height .85s ease}
+.scroll-roll{position:relative;display:flex;min-height:325px;align-items:center;justify-content:center;overflow:hidden;border:1px solid #d8bf8e;border-top:0;background:linear-gradient(90deg,#dbc99e,#fff8e9 10%,#fffaf2 50%,#fff1d9 90%,#cfb782)}
 .scroll-roll:before,.scroll-roll:after{content:"";position:absolute;top:-1px;width:14px;height:100%;background:linear-gradient(90deg,#c8aa70,#f4dfb4 48%,#b69051)}
 .scroll-roll:before{left:0}.scroll-roll:after{right:0}
-.scroll-device.is-unrolled .scroll-roll{min-height:325px}
-.scroll-copy{position:relative;z-index:1;width:100%;padding:23px 24px;color:var(--wine);text-align:center;opacity:0;transform:translateY(-10px);transition:opacity .5s .2s,transform .5s .2s}
-.is-unrolled .scroll-copy{opacity:1;transform:translateY(0)}
+.scroll-copy{position:relative;z-index:1;width:100%;padding:23px 24px;color:var(--wine);text-align:center}
 .scroll-ganesh{display:block;margin:0 auto 7px;color:var(--gold);font:26px var(--serif)}
 .scroll-date{margin:5px 0;color:var(--wine);font:500 clamp(25px,7vw,38px) var(--serif)}
 .scroll-venue{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
 .scroll-flower{position:absolute;z-index:2;color:#aa4f54;font-size:25px}
 .scroll-flower.a{top:13px;left:22px}.scroll-flower.b{right:22px;bottom:13px}
-.confetti{position:absolute;z-index:5;width:6px;height:10px;border-radius:1px;pointer-events:none;animation:confetti-burst 1.3s ease-out forwards}
-.tassel{position:absolute;z-index:4;top:10px;right:18px;width:24px;height:104px;touch-action:none;cursor:grab}
-.tassel:before{content:"";position:absolute;top:0;left:11px;width:2px;height:78px;background:linear-gradient(90deg,#bc9453,#f0daa0,#ad803c)}
-.tassel:after{content:"";position:absolute;top:74px;left:2px;width:21px;height:25px;border-radius:4px 4px 65% 65%;background:repeating-linear-gradient(90deg,#a87533 0 2px,#e0bf70 2px 4px);clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
-.tassel-button{position:absolute;top:0;left:0;width:24px;height:24px;border:0;border-radius:50%;background:transparent;touch-action:none}
-.pull-guide{position:absolute;z-index:4;top:66px;right:39px;color:var(--wine);font-size:11px;animation:finger-pull 1.4s ease-in-out infinite}
-.tassel.is-pulling{cursor:grabbing}
 .countdown{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--wine);font:500 clamp(13px,3.5vw,17px) var(--serif);white-space:nowrap}
 .countdown span:nth-child(even){color:var(--gold)}
 .button-row{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin-top:15px}
@@ -157,12 +148,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offse
 @keyframes rose-bloom{to{transform:scale(1.035)}}
 @keyframes string-sway{to{transform:rotate(5deg)}}
 @keyframes arrow-bob{50%{transform:translateY(5px)}}
-@keyframes finger-pull{50%{transform:translateY(8px)}}
 @keyframes icon-float{50%{transform:translateY(-2px)}}
 @keyframes route-draw{to{stroke-dashoffset:0}}
 @keyframes petal-fall{to{transform:translate(var(--drift),105vh) rotate(570deg);opacity:0}}
 @keyframes letter-in{to{opacity:1;filter:blur(0);transform:translateY(0)}}
-@keyframes confetti-burst{to{transform:translate(var(--drift),var(--drop)) rotate(var(--spin));opacity:0}}
 @media(max-width:480px){.page{padding-right:14px;padding-left:14px}.section{padding-right:4px;padding-left:4px}.intro{min-height:0;padding-top:34px;padding-bottom:38px}.intro h1{margin:10px 0;font-size:clamp(29px,8vw,38px)}.parentage{font-size:11px}.ampersand{margin:2px 0;font-size:26px}.invite-line{margin-top:11px;font-size:13px}.ganesh-seal{width:67px;height:67px;margin-bottom:12px}.ganesh-seal svg{width:39px;height:39px}.section-title{font-size:32px}.section-intro{font-size:13px}.card-track{min-height:380px}.event-card{width:80%;min-height:350px}.scene{height:133px}.story-carousel .card-track{min-height:405px}.story-card{width:78%;height:380px}.map-art{height:180px}.flowers-tl{top:0;left:-23px}.flowers-tr{right:-25px}.flowers-bl{left:-24px}.flowers-br{right:-25px}}
 @media(max-height:600px){.intro{padding-top:12px;padding-bottom:24px}.intro .ganesh-seal{width:54px;height:54px;margin-bottom:7px}.intro .ganesh-seal svg{width:32px;height:32px}.intro .eyebrow{font-size:9px}.intro h1{margin:5px 0;font-size:clamp(26px,7vw,34px)}.intro .ampersand{margin:0;font-size:23px}.intro .parentage{font-size:11px;line-height:1.45}.intro .invite-line{margin-top:8px;font-size:12px}.intro .scroll-cue{bottom:4px}}
 </style>
@@ -199,15 +188,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offse
 <div class="reveal">
 <p class="eyebrow" style="text-align:center">A day to remember</p>
 <h2 class="section-title" id="date-title">Save the Date</h2>
-<p class="section-intro">A little pull, a lovely surprise.</p>
-<div class="scroll-device" id="scroll-device">
+<p class="section-intro">Wednesday · 20 January 2027</p>
+<div class="scroll-device">
 <span class="golden-rod" aria-hidden="true"></span>
 <div class="scroll-roll">
 <span class="scroll-flower a" aria-hidden="true">❀</span><span class="scroll-flower b" aria-hidden="true">✿</span>
 <div class="scroll-copy"><span class="scroll-ganesh" aria-hidden="true">॥ श्री गणेशाय नमः ॥</span><p class="eyebrow">The wedding of</p><p class="scroll-date">20 January 2027</p><p class="scroll-venue">Wednesday · Ramratn Mangal Karyalay<br>Kabnur, Maharashtra</p></div>
 </div>
-<div class="tassel" id="tassel"><button class="tassel-button" id="pull-tassel" type="button" aria-label="Pull to reveal the wedding date"></button></div>
-<span class="pull-guide" id="pull-guide" aria-hidden="true">☝</span>
 </div>
 <p class="countdown" id="countdown" aria-live="off"><span>-- days</span><span>·</span><span>-- hrs</span><span>·</span><span>-- min</span><span>·</span><span>-- sec</span></p>
 <div class="button-row"><button class="action-button" type="button" id="calendar-button">＋ Add to calendar</button></div>
@@ -220,10 +207,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offse
 <p class="section-intro">Swipe to see what we're celebrating together.</p>
 <div class="carousel" id="events-carousel" aria-label="Wedding festivities carousel">
 <div class="card-track">
-<article class="event-card" data-offset="0" aria-label="Sangeet celebration"><div class="scene sangeet" role="img" aria-label="Illustration of dancers celebrating to music"><svg class="scene-art" viewBox="0 0 160 100" aria-hidden="true"><g fill="#522941"><circle cx="48" cy="23" r="8"/><path d="m42 34 14-1 10 19-8 4-8-12-8 10-8-4zM42 52l11 1-3 20-7 15-7-3 6-16zM53 53l7-2 12 12 12 6-3 7-17-7-13-11zM39 37l-17 4-11-12 5-5 9 9 14-4z"/><circle cx="105" cy="27" r="8"/><path d="m98 38 14 1 9 17-8 5-8-12-7 10-7-5zM100 56l10 2-1 18 10 14-6 5-14-15-3-10zM107 57l8-2 13 9 12 3-2 7-18-3-14-9zM97 40l-14 7-15-8 4-6 11 5 12-6z"/></g><path d="M49 8 37 1m66 15 13-13" stroke="#f1ce85" stroke-width="3" stroke-linecap="round"/></svg></div><span class="event-card-icon" aria-hidden="true">♫</span><h3>Sangeet</h3><p class="event-date">Tuesday · 19 January</p><p class="event-info">In the evening<br>Ramratn Mangal Karyalay<br>Kabnur, Maharashtra</p><p class="dress-code"><i class="dress-swatch" style="--swatch:#9d4261"></i> Festive attire</p></article>
-<article class="event-card" data-offset="1" aria-label="Haldi celebration"><div class="scene haldi" role="img" aria-label="Illustrated marigolds for the Haldi celebration"></div><span class="event-card-icon" aria-hidden="true">✿</span><h3>Haldi</h3><p class="event-date">Tuesday · 19 January</p><p class="event-info">In the evening<br>Ramratn Mangal Karyalay<br>Kabnur, Maharashtra</p><p class="dress-code"><i class="dress-swatch" style="--swatch:#e5ab35"></i> Festive attire</p></article>
+<article class="event-card" data-offset="0" aria-label="Sangeet celebration"><div class="scene sangeet" role="img" aria-label="Illustration of dancers celebrating to music"><svg class="scene-art" viewBox="0 0 160 100" aria-hidden="true"><g fill="#522941"><circle cx="48" cy="23" r="8"/><path d="m42 34 14-1 10 19-8 4-8-12-8 10-8-4zM42 52l11 1-3 20-7 15-7-3 6-16zM53 53l7-2 12 12 12 6-3 7-17-7-13-11zM39 37l-17 4-11-12 5-5 9 9 14-4z"/><circle cx="105" cy="27" r="8"/><path d="m98 38 14 1 9 17-8 5-8-12-7 10-7-5zM100 56l10 2-1 18 10 14-6 5-14-15-3-10zM107 57l8-2 13 9 12 3-2 7-18-3-14-9zM97 40l-14 7-15-8 4-6 11 5 12-6z"/></g><path d="M49 8 37 1m66 15 13-13" stroke="#f1ce85" stroke-width="3" stroke-linecap="round"/></svg></div><span class="event-card-icon" aria-hidden="true">♫</span><h3>Sangeet</h3><p class="event-date">Tuesday · 19 January 2027</p><p class="event-info">In the evening<br>Ramratn Mangal Karyalay<br>Kabnur, Maharashtra</p><p class="dress-code"><i class="dress-swatch" style="--swatch:#9d4261"></i> Festive attire</p></article>
+<article class="event-card" data-offset="1" aria-label="Haldi celebration"><div class="scene haldi" role="img" aria-label="Illustrated marigolds for the Haldi celebration"></div><span class="event-card-icon" aria-hidden="true">✿</span><h3>Haldi</h3><p class="event-date">Tuesday · 19 January 2027</p><p class="event-info">In the evening<br>Ramratn Mangal Karyalay<br>Kabnur, Maharashtra</p><p class="dress-code"><i class="dress-swatch" style="--swatch:#e5ab35"></i> Festive attire</p></article>
 <article class="event-card" data-offset="2" aria-label="Mehendi celebration"><div class="scene mehendi" role="img" aria-label="Illustration inspired by henna patterns"></div><span class="event-card-icon" aria-hidden="true">❧</span><h3>Mehendi</h3><p class="event-date">Date &amp; time to be announced</p><p class="event-info">Ramratn Mangal Karyalay<br>Kabnur, Maharashtra</p><p class="dress-code"><i class="dress-swatch" style="--swatch:#728451"></i> Festive attire</p></article>
-<article class="event-card" data-offset="3" aria-label="Pheras wedding ceremony"><div class="scene pheras" role="img" aria-label="Illustration of a decorated wedding mandap and sacred fire"><svg class="scene-art" viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke="#75503b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m30 47 50-35 50 35M39 48h82M43 47v48m12-48v48m50-48v48m12-48v48M34 96h92"/><path d="M37 46q13-17 26 0m8 0q9-17 18 0m5 0q13-17 26 0"/></g><path d="M80 90c-12-13-3-21 2-28 0 8 7 11 6 16 6-7 7-12 4-18 15 16 9 30-12 30Z" fill="#e98c35" stroke="#bd572b" stroke-width="2"/><circle cx="80" cy="87" r="4" fill="#ffe3a0"/><path d="M20 34q8-11 16 0m88 0q8-11 16 0" fill="none" stroke="#8c9c64" stroke-width="3"/></svg></div><span class="event-card-icon" aria-hidden="true">✧</span><h3>Pheras</h3><p class="event-date">Wednesday · 20 January</p><p class="event-info">Wedding muhurta to be announced<br>Ramratn Mangal Karyalay<br>Kabnur, Maharashtra</p><p class="dress-code"><i class="dress-swatch" style="--swatch:#b78253"></i> Festive attire</p></article>
+<article class="event-card" data-offset="3" aria-label="Pheras wedding ceremony"><div class="scene pheras" role="img" aria-label="Illustration of a decorated wedding mandap and sacred fire"><svg class="scene-art" viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke="#75503b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m30 47 50-35 50 35M39 48h82M43 47v48m12-48v48m50-48v48m12-48v48M34 96h92"/><path d="M37 46q13-17 26 0m8 0q9-17 18 0m5 0q13-17 26 0"/></g><path d="M80 90c-12-13-3-21 2-28 0 8 7 11 6 16 6-7 7-12 4-18 15 16 9 30-12 30Z" fill="#e98c35" stroke="#bd572b" stroke-width="2"/><circle cx="80" cy="87" r="4" fill="#ffe3a0"/><path d="M20 34q8-11 16 0m88 0q8-11 16 0" fill="none" stroke="#8c9c64" stroke-width="3"/></svg></div><span class="event-card-icon" aria-hidden="true">✧</span><h3>Pheras</h3><p class="event-date">Wednesday · 20 January 2027</p><p class="event-info">Wedding muhurta to be announced<br>Ramratn Mangal Karyalay<br>Kabnur, Maharashtra</p><p class="dress-code"><i class="dress-swatch" style="--swatch:#b78253"></i> Festive attire</p></article>
 </div>
 <div class="carousel-controls"><button class="carousel-arrow" type="button" data-step="-1" aria-label="Previous festivity">‹</button><div class="carousel-dots" aria-label="Choose a festivity"></div><button class="carousel-arrow" type="button" data-step="1" aria-label="Next festivity">›</button></div>
 </div>
@@ -362,44 +349,6 @@ openButton.addEventListener('click', () => {
     releasePetals();
   }, 650);
 });
-
-const scrollDevice = document.getElementById('scroll-device');
-const pullTassel = document.getElementById('pull-tassel');
-const tassel = document.getElementById('tassel');
-const pullGuide = document.getElementById('pull-guide');
-let dragOrigin = null;
-function revealDate() {
-  scrollDevice.classList.add('is-unrolled');
-  pullGuide.hidden = true;
-  if (!scrollDevice.dataset.confetti) {
-    scrollDevice.dataset.confetti = 'true';
-    releasePetals();
-    for (let index = 0; index < 20; index += 1) {
-      const confetti = document.createElement('i');
-      confetti.className = 'confetti';
-      confetti.style.left = `${40 + Math.random() * 20}%`;
-      confetti.style.top = '45%';
-      confetti.style.setProperty('--drift', `${Math.random() * 240 - 120}px`);
-      confetti.style.setProperty('--drop', `${Math.random() * 150 - 75}px`);
-      confetti.style.setProperty('--spin', `${Math.random() * 650}deg`);
-      confetti.style.backgroundColor = ['#bc9652', '#d9888e', '#f1cb72', '#8e4256'][index % 4];
-      scrollDevice.append(confetti);
-      confetti.addEventListener('animationend', () => confetti.remove(), { once: true });
-    }
-  }
-}
-pullTassel.addEventListener('pointerdown', (event) => {
-  dragOrigin = event.clientY;
-  tassel.classList.add('is-pulling');
-  pullTassel.setPointerCapture(event.pointerId);
-});
-pullTassel.addEventListener('pointerup', (event) => {
-  const dragged = dragOrigin !== null && Math.abs(event.clientY - dragOrigin) > 12;
-  dragOrigin = null;
-  tassel.classList.remove('is-pulling');
-  if (dragged || event.pointerType === 'touch' || event.pointerType === 'pen') revealDate();
-});
-pullTassel.addEventListener('click', revealDate);
 
 function updateCountdown() {
   const remaining = Math.max(0, weddingDate - Date.now());
